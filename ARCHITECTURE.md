@@ -59,6 +59,7 @@ tests/                   # unit tests
 - **i18n**: all UI strings are in `messages/`; the layout sets `lang` and `dir` from the locale. No hard-coded LTR-only layout assumptions beyond the tested shell.
 - **Errors**: auth actions return stable codes; the client maps them to localized messages. Internal details are not returned.
 - **Database**: Drizzle parameterized queries only. Migrations are committed and generated from the schema.
+- **Security headers**: static headers in `next.config.ts`; nonce-based CSP generated per request in `src/proxy.ts`. Every page is dynamic because the nonce must be applied at render time.
 
 ## Decisions still open
 

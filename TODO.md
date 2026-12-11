@@ -30,7 +30,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` completed · `[?]` decis
 - [x] Add CI: lint, typecheck, tests, production build, migration drift check.
 - [ ] Provision Neon and R2; run migrations; verify register → login → dashboard against a real database.
 - [ ] Add integration tests against disposable PostgreSQL in CI.
-- [ ] Add production security headers and CSP.
+- [x] Add production security headers and CSP (nonce-based, injected in `src/proxy.ts`).
 - [ ] Replace the placeholder logout/home navigation with complete locale-aware navigation.
 
 ## Phase 2 — Marketplace

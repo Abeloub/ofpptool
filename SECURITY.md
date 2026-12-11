@@ -29,7 +29,7 @@
 - Better Auth handles password hashing and session tokens; the application never implements cryptography.
 - Auth actions return stable error codes; details are not exposed.
 - The `.env.local` file is git-ignored; only `.env.example` is committed.
-- Production security headers and CSP are not configured yet (Phase 5).
+- Security headers are set in `next.config.ts`; the nonce-based CSP is set in `src/proxy.ts`. `style-src` still allows `'unsafe-inline'` for inline style attributes (progress bar width) — tighten when those styles become classes.
 
 ## Application security
 - Validate all untrusted input.

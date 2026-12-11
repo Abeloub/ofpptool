@@ -18,6 +18,9 @@
 - `README.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TODO.md`, and `SECURITY.md` reflect the implemented foundation.
 - Production hosting recommendation is Cloudflare Workers Paid ($5/mo), because paid storage makes the service commercial.
 
+### Security
+- Nonce-based Content Security Policy (no `unsafe-eval` or `unsafe-inline` for scripts in production) and security headers: `nosniff`, referrer policy, `X-Frame-Options`, COOP, permissions policy, HSTS in production.
+
 ### Known limitations
 - No Neon database or R2 bucket is provisioned; auth and database flows are not verified end-to-end.
 - Uploads, downloads, search, moderation, and payment checkout are not implemented.
