@@ -17,6 +17,20 @@
 - Isolate document parsing, preview, OCR, and scanning from privileged application processes.
 - If malware scanning is unavailable, document the limitation and restrict access to unverified uploads.
 
+## Storage quotas and payments
+- Enforce the 150 MB free quota server-side before creating an upload session and again on confirmation; never trust a client-reported usage value.
+- Update `storage_used_bytes` in the same transaction as file changes, and reconcile it from `resource_files`.
+- Do not delete an original file before its replacement is confirmed.
+- Do not collect or store card data in this application. Use a compliant payment provider (not yet selected) and store only its payment reference.
+- Show the French notice when the quota is reached: hosting additional files requires payment to cover hosting costs.
+- Do not demand payment without a displayed, accepted price and terms.
+
+## Current implementation notes
+- Better Auth handles password hashing and session tokens; the application never implements cryptography.
+- Auth actions return stable error codes; details are not exposed.
+- The `.env.local` file is git-ignored; only `.env.example` is committed.
+- Production security headers and CSP are not configured yet (Phase 5).
+
 ## Application security
 - Validate all untrusted input.
 - Use parameterized database operations or a safe ORM.

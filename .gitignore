@@ -12,12 +12,16 @@ build/
 .next/
 .output/
 coverage/
+*.tsbuildinfo
 
 # Logs/temp
 *.log
 logs/
 tmp/
 temp/
+
+# Owner-only local notes; never committed
+MY_TASKS.txt
 
 # Local data and uploaded test files
 *.sqlite

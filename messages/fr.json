@@ -1,0 +1,87 @@
+{
+  "Metadata": {
+    "title": "Ressources Formateurs",
+    "description": "Partage de ressources pédagogiques entre formateurs : cours, TD, TP, examens et corrigés."
+  },
+  "Common": {
+    "appName": "Ressources Formateurs",
+    "disclaimer": "Plateforme indépendante, non affiliée à l’OFPPT.",
+    "catalogue": "Catalogue",
+    "dashboard": "Mon espace",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "logout": "Se déconnecter",
+    "language": "Langue"
+  },
+  "Home": {
+    "eyebrow": "Partage entre formateurs",
+    "title": "Les ressources pédagogiques de vos modules, au même endroit",
+    "subtitle": "Publiez vos cours, TD, TP, examens et corrigés. Recherchez par filière, module et niveau. Téléchargez uniquement ce dont vous avez besoin.",
+    "primaryCta": "Créer un compte formateur",
+    "secondaryCta": "En savoir plus",
+    "featuresTitle": "Pensé pour le terrain",
+    "featuresNote": "Ces fonctions sont en cours de développement et seront activées progressivement.",
+    "features": {
+      "search": {
+        "title": "Recherche par filière et module",
+        "body": "Filtrez par discipline, spécialité, module, niveau et type de ressource."
+      },
+      "files": {
+        "title": "Fichiers privés et contrôlés",
+        "body": "Les documents ne sont jamais publics : chaque téléchargement est autorisé par la plateforme."
+      },
+      "storage": {
+        "title": "150 Mo offerts",
+        "body": "Chaque formateur dispose de 150 Mo gratuits. Au-delà, l’hébergement de fichiers supplémentaires nécessite un paiement destiné à couvrir les frais d’hébergement."
+      }
+    },
+    "storageTitle": "Stockage et frais d’hébergement",
+    "storageBody": "L’espace gratuit est de {quota} par formateur. Lorsque cette limite est atteinte, l’hébergement de fichiers supplémentaires nécessite un paiement destiné à couvrir les frais d’hébergement.",
+    "storageCta": "En savoir plus à l’inscription"
+  },
+  "Auth": {
+    "registerTitle": "Créer un compte formateur",
+    "registerSubtitle": "Gratuit. 150 Mo de stockage inclus.",
+    "loginTitle": "Connexion",
+    "loginSubtitle": "Accédez à vos ressources et à votre espace.",
+    "name": "Nom affiché",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "passwordHint": "10 caractères minimum.",
+    "submitRegister": "Créer mon compte",
+    "submitLogin": "Se connecter",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "noAccount": "Pas encore de compte ?",
+    "genericError": "Une erreur est survenue. Réessayez.",
+    "errorInvalidInput": "Vérifiez les champs du formulaire.",
+    "errorInvalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+    "errorRegisterFailed": "Impossible de créer le compte avec ces informations.",
+    "legal": "En créant un compte, vous confirmez avoir le droit de partager les documents que vous publierez."
+  },
+  "Dashboard": {
+    "title": "Mon espace",
+    "welcome": "Bonjour {name}",
+    "storageTitle": "Espace de stockage",
+    "storageUsage": "Espace utilisé : {used} sur {quota}.",
+    "storageUpgrade": "Au-delà de votre espace gratuit, l’hébergement de fichiers supplémentaires nécessite un paiement destiné à couvrir les frais d’hébergement.",
+    "storageUpgradeCta": "Augmenter mon espace de stockage",
+    "resourcesTitle": "Mes ressources",
+    "empty": "Vous n’avez pas encore publié de ressource.",
+    "comingSoon": "La publication de ressources arrive à la prochaine étape.",
+    "freePlan": "Offre gratuite"
+  },
+  "Storage": {
+    "title": "Augmenter mon espace de stockage",
+    "back": "Retour à mon espace",
+    "currentPlan": "Offre gratuite : {quota} de stockage inclus.",
+    "quotaReached": "Votre espace de stockage gratuit de {quota} est atteint. Pour héberger des fichiers supplémentaires, un paiement est nécessaire afin de couvrir les frais d’hébergement.",
+    "howItWorks": "Les tarifs des offres payantes seront affichés ici dès qu’ils seront fixés. En attendant, l’augmentation de l’espace est activée manuellement par l’administration.",
+    "contactHint": "Les paiements ne sont pas encore ouverts. Aucun montant ne vous sera demandé sans tarif affiché et accepté au préalable.",
+    "upgradeCta": "Augmenter mon espace de stockage"
+  },
+  "Errors": {
+    "notFound": "Page introuvable",
+    "notFoundBody": "La page demandée n’existe pas.",
+    "backHome": "Retour à l’accueil"
+  }
+}

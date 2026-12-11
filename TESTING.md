@@ -38,3 +38,22 @@ Moderator: open report queue, review a report, take an authorized action, verify
 - Rate limits are effective.
 
 Use synthetic test data only. Never use real personal data, credentials, or private documents in tests.
+
+## Current implementation (2026-12-11)
+
+| Check | Command | State |
+|---|---|---|
+| Lint | `npm run lint` | Passes |
+| Types | `npm run typecheck` | Passes |
+| Unit tests | `npm test` | 31 tests pass: quota boundaries/formatting, status machine |
+| Production build | `npm run build` | Passes |
+| Migration generation | `npm run db:generate` | Initial migration committed |
+
+Not yet possible without a provisioned database:
+
+- Register → verify → login → dashboard integration tests.
+- Database constraint/transaction tests.
+- Upload, download, search, and moderation tests.
+- Playwright E2E (no critical journey is complete enough yet).
+
+CI runs lint, typecheck, unit tests, build, and a migration drift check on every push and pull request. Integration tests must run against a disposable PostgreSQL database, never production.

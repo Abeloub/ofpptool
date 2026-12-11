@@ -1,0 +1,3 @@
+export const FREE_STORAGE_QUOTA_BYTES = 157_286_400; // 150 MiB
+
+export const MAX_FILE_BYTES = 26_214_400; // 25 MiB

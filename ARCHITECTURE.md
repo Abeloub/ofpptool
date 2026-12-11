@@ -1,36 +1,72 @@
 # Architecture — Current Status
 
-**Status: proposed direction only. The implementation stack and providers have not been approved.**
+**Status: approved for implementation on 2026-12-11. Phase 1 foundation exists; later phases are not implemented.**
 
-## Direction
-Use a modular monolith for the first release. Keep domain responsibilities separate without creating microservices prematurely.
+## Shape
 
-## Candidate modules
-- Authentication and identity
-- Teacher profiles
-- Resource catalogue and lifecycle
-- Taxonomy: disciplines, specialties, modules, levels, languages, tags
-- File storage and authorized downloads
-- Search and discovery
-- Bookmarks
-- Reports and moderation
-- Administration
-- Notifications and analytics
+Modular monolith: one Next.js application, one PostgreSQL database, one private R2 bucket, one email provider. The UI does not query the database directly.
+
+```
+src/
+  app/
+    [locale]/            # French/Arabic routes, layouts, pages
+    api/auth/[...all]/   # Better Auth handler
+    api/health/          # liveness + database check
+  components/            # shared UI (header, footer, auth form)
+  db/
+    schema/              # Drizzle tables by concern
+    migrations/          # committed SQL
+    client.ts            # lazy postgres.js connection
+  i18n/                  # next-intl routing, request config, navigation
+  lib/                   # env validation, constants
+  modules/
+    auth/                # Better Auth config, session guards, actions
+    resources/           # status machine (domain logic)
+    storage/             # quota rules and French formatting
+  proxy.ts               # locale routing
+messages/fr.json, ar.json
+tests/                   # unit tests
+```
+
+## Providers
+
+| Concern | Provider | Notes |
+|---|---|---|
+| Hosting | Cloudflare Workers Paid | $5/mo; commercial use; OpenNext adapter added at deploy time |
+| Preview/dev | Vercel Hobby | Not for commercial production |
+| Database | Neon PostgreSQL Free | 1 GB/project, scale-to-zero, no inactivity pause |
+| Auth | Better Auth + our PostgreSQL | DB sessions, no per-MAU pricing |
+| Files | Cloudflare R2 | Private bucket, free egress, presigned URLs |
+| Email | Resend | Behind an adapter; not configured |
+| Search | PostgreSQL FTS | Phase 2 |
 
 ## Domain invariants
+
 - Teachers may modify only their own resources unless a moderator/admin permission explicitly allows otherwise.
 - Public search must expose only resources in an approved public state.
 - Exams and their corrections can be linked as related resources.
-- Store file bytes in object storage and file metadata in the relational database.
+- File bytes live in object storage; metadata lives in PostgreSQL.
 - Storage is private by default; downloads require authorization.
-- Resource state transitions are validated server-side.
+- Resource state transitions are validated server-side by the state machine in `src/modules/resources/status.ts`.
 - File replacement/deletion must not leave database records pointing to missing objects.
+- Storage quota is enforced server-side: 150 MB free per formateur, paid increases.
+- Payment card data never enters this application; the payment provider is not yet selected.
 
-## Provider boundaries to evaluate
-Authentication, database, object storage, email, background processing, and search. Introduce adapters only where they provide a real testing or migration benefit.
+## Implemented boundaries
+
+- **Auth**: Better Auth owns password hashing and session tokens. Guards call `getSession`, `requireUser`, and `requireRole`; ownership checks are added with the resource mutations in Phase 2.
+- **Quota**: pure rules in `src/modules/storage/quota.ts`; the database stores `storage_quota_bytes` and `storage_used_bytes`. The usage column must be updated in the same transaction as file changes.
+- **i18n**: all UI strings are in `messages/`; the layout sets `lang` and `dir` from the locale. No hard-coded LTR-only layout assumptions beyond the tested shell.
+- **Errors**: auth actions return stable codes; the client maps them to localized messages. Internal details are not returned.
+- **Database**: Drizzle parameterized queries only. Migrations are committed and generated from the schema.
 
 ## Decisions still open
-Framework; database; hosting; authentication; object storage; upload limits; public-vs-authenticated download policy; moderation-before-publication policy; backup/restore; search implementation.
 
-## Required proposal
-Compare at least two viable free-tier-first architectures using current official provider documentation. Include quotas, costs, data model, authorization, upload/download lifecycle, search, backups, testing, security, and migration path. Update this file only after decisions are approved.
+Download policy (login required is the working default); moderation-before-publication policy; payment provider, prices, invoicing, and refunds; teacher identity verification; public profile fields; analytics retention; Arabic translation completeness; domain and legal entity.
+
+## Required next steps
+
+1. Provision Neon and R2; run migrations; exercise register → login → dashboard end-to-end.
+2. Phase 2: resource create/edit, upload sessions, presigned uploads, download authorization, catalogue and search.
+3. Add integration tests against a disposable PostgreSQL database in CI.
+4. Update this file when the upload/download and moderation flows exist.
